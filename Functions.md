@@ -4,6 +4,11 @@ When you launch the development environment using `nhost` or `nhost dev`, it wil
 
     http://localhost:1337/v1/functions
 
+## Templates
+
+- When you first initialize your app, using `nhost` (not `nhost init`), the CLI will offer to clone ready-made hello-world templates for the functions.
+- You can also manually download our hello-world templates for your runtime of choice, [from here](https://github.com/nhost/nhost/tree/main/templates/functions).
+
 ## Runtimes
 
 Nhost CLI currently supports functions in following runtimes:
@@ -11,14 +16,11 @@ Nhost CLI currently supports functions in following runtimes:
 1. NodeJS (Both Javascript and Typescript)
 2. Golang
 
+Remember the following:
+
 - You need to have the run-time installed for the language in which you are writing functions. For example, if you are writing your functions in Golang, you need to have golang installed in your system to run those functions.
 
 - You can also run functions in multiple runtimes in same app.
-
-## Templates
-
-- When you first initialize your app, using `nhost` (not `nhost init`), the CLI will offer to clone ready-made hello-world templates for the functions.
-- You can also manually download our hello-world templates for your runtime of choice, [from here](https://github.com/nhost/nhost/tree/main/templates/functions).
 
 ### Golang
 
@@ -44,6 +46,12 @@ Remember the following:
 1.	Handler functions with any other name than "Handler" are also not allowed.
 1.	"Handler" function should be exported, it cannot be "handler".
 
+Dependencies:
+
+- Go (>= v1.16) 
+    - Installed anywhere in your host machine.
+    - Download from [here](https://golang.org/dl/).
+
 ### Javscript
 
 ```
@@ -63,8 +71,21 @@ export default (req: Request, res: Response) => {
 };
 ```
 
-NOTE: The function must export a handler.
+Remember the following:
+    
+1. The function must always export a handler.
 
+Dependencies:
+
+- Node (>= v14.17)
+    - Installed anywhere in your host machine.
+    - Download from [here](https://nodejs.org/en/download/).
+- NPM (>= v6.14.15) 
+    - Installed anywhere in your host machine.
+    - Download from [here](https://nodejs.org/en/download/).
+- ExpressJS 
+    - Installed in either your app's root directory, or `functions/` directory.
+    - Download using `npm install express --save`
 
 ## Route Parsing Logic
 
@@ -96,6 +117,19 @@ Therefore, if you want to run your `functions/hello.go` function, you can call t
 Similarly, for `functions/sub/index.js`, you will call:
 
     http://localhost:1337/v1/functions/sub
+
+### Files Ignored
+
+Currently following files inside `functions/` directory are avoided/ignored by default, and are NOT mapped to any routes:
+
+- node_modules
+- package.json
+- package-lock.json
+- yarn.lock
+- go.mod
+- go.sum
+
+Apart from the aforementioned ones, any file that starts with a `.` is also ignored and NOT served on any route. Example: `.env` or `.tmpl` files.
 
 ## Dynamic Route Generation
 

@@ -8,7 +8,7 @@ Standard pipeline to launch a new app with Nhost:
 1. Run `nhost`.
     - Choose your preferred front-end template.
     - Choose your preferred functions template.
-1. Once the Nhost back-end is launched, start your fonrt-end app.
+1. Once the Nhost back-end is launched, start your front-end app.
     - Open a new terminal window in your app's root directory.
     - Run `cd web`, to change to web directory where your front-end template has been cloned.
     - Run `npm i --save-dev && npm run dev`
@@ -18,15 +18,20 @@ Standard pipeline to launch a new app with Nhost:
     - Initialize a git repo using `git init`.
     - Create a new git repository on GitHub.
     - Connect your local repository using `git remote add origin {repository_url}`.
+1. Create a new remote app on Nhost console for your local app.
+    - Run `nhost link` in `{app_root}`.
+    - Choose "new app" and complete the procedure.
+    - Go to Nhost Console, and your new app should be visible there.
+1. Deploy your app.
     - Connect your git repository with your Nhost app by going to [Nhost Console](https://console.nhost.io).
     - Push your local changes to your respository.
-1. Your push will automatically be detected in Nhost console, and it will start building your app in production.
-1. While your back-end is being deployed by Nhost, deploy your front-end app to Vercel.
+    - Your push will be automatically detected in Nhost console, and it will start building your app in production.
+    - While your back-end is being deployed by Nhost, you can deploy your front-end app to Vercel.
     - In your front-end app's terminal, run `vercel prod`
 1. Add production environment variables inside your Vercel project, for your back-end, from Nhost console.
 1. Add your custom domain to, both your back-end (on Nhost) and front-end (on Vercel), from your DNS provider.
     - On Nhost Console, go to app settings -> DNS -> Custom Domain
-    - On Vercel, go to project settings -> settings -> Domains
+    - On Vercel, go to your project -> settings -> Domains
 1. Share your app's domain to the world and showcase your work! :)
 
 ## Migrating to Nhost v2

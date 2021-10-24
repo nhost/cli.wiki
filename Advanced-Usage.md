@@ -7,11 +7,11 @@ This page is Work In Progress!
 explain seeds being applied on first time.
 explain seeds being applied on first time in case of new branch after git checkout
 
-### Git Ops
+### Git Operations
 explain git checkout behaviour
 explain git pull behaviour
 
-race conditions:
+#### Race Conditions
 
 ecplain git checkout && git pull
 explain git checkout && git checkout
