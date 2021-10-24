@@ -1,3 +1,5 @@
+This page is Work In Progress!
+
 write example TODO app development pipeline using Nuxtjs
 
 explain all features, including adding auth providers

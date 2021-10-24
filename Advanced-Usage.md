@@ -1,5 +1,6 @@
+This page is Work In Progress!
+
 - Explain enum tables usage
-- Explain custom images and versions in config.yaml
 
 ## Seeds Behaviour
 
