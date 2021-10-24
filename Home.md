@@ -1,1 +1,1 @@
-Welcome to the cli wiki!
+This wiki is still under development, at least until the CLI is under Beta.
