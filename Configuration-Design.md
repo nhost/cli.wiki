@@ -94,7 +94,7 @@ services:
 
 ## Custom Images and Versions
 
-Similar to saving the value of ports, you can also change any specific image or version of that image for any specific service, against the already hard-coded values inside our CLI.
+Similar to saving the ports, you can also change any specific image or version of that image for any specific service, against the already hard-coded values inside our CLI.
 
 For example, if the Nhost team hasn't already released the new CLI with new `nhost/hasura-auth` version hard-coded inside the binary, you can simply save that new version inside your `config.yaml` to get your environment up and running, by adding the following under `services section`.
 
@@ -109,8 +109,8 @@ Similarly, if you want to change the Hasura image, to a custom image, you can ad
 
 ```
 services:
-  # -- Insert here --
   hasura:
+  # -- Insert here --
     image: fedormelexin/graphql-engine-arm64
 ```
 
@@ -118,11 +118,11 @@ services:
 
 ### Auth & Storage
 
-All the environment variables specifically required for `auth` and `storage` services, are clearly saved inside the `config.yaml`. These variables already contain default values required to start a barebone Nhost app for you, right after initialization.
+All the variables specifically required for `auth` and `storage` services, are clearly saved inside the `config.yaml`. These variables already contain default values required to start a barebone Nhost app for you, right after initialization.
 
 ### Service Specific Variables
 
-If there are any environment variables that you want to add ONLY to one specific service container (e. hasura, postgres, auth, etc.),
+If there are any variables that you want to add ONLY to one specific service container (e. hasura, postgres, auth...),
 then you can save these variables under that service's `environment` section in the following manner:
 
 ```
@@ -152,6 +152,11 @@ Following is the list of variables that are dynamically generated when you start
 1. `NHOST_ADMIN_SECRET` -> Same value as `HASURA_GRAPHQL_ADMIN_SECRET`
 1. `NHOST_BACKEND_URL` -> In the format `http://localhost:{port}`, where `port` is on which your app is current running. Example: `1337`
 1. `NHOST_WEBHOOK_SECRET` -> Random hard-coded string, like `nhost-webhook-secret`
+
+Following variables are additionally available inside Hasura:
+
+1. `LOCALHOST` -> In format `http://localhost`
+1. `NHOST_FUNCTIONS` -> In format `http://localhost:1337/v1/functions`
 
 **NOTE: Keys of all environment variables saved by default inside `nhost/config.yaml`, `.env.development` and the adorementioned ones generated during runtime, are RESERVED. Which means, if you inject any variables with idential keys anyhow in your app environment, you risk breaking your app's environment.**
 
