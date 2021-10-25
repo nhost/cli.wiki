@@ -6,7 +6,7 @@ Turns out, not just someone, but lot of them did. Firebase is the most popular n
 
 One of the fundamental salient concepts behind the existence of Nhost is not just blunt automation, but also empowerment through automation.
 
-# Inetrface Design
+# Interface Design
 
 From `v0.5.0` onward, the Nhost CLI introduced multiple design features aimed only at decluttering local development with the Nhost stack. This involved capabilities as simple as cloning Nhost compatible pre-configured front-end templates, as well as the all-powerful single `nhost` command.
 
