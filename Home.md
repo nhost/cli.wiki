@@ -22,16 +22,7 @@ Standard pipeline to launch a new app with Nhost:
     - Run `nhost link` in `{app_root}`.
     - Choose "new app" and complete the procedure.
     - Go to Nhost Console, and your new app should be visible there.
-1. Deploy your app.
-    - Connect your git repository with your Nhost app by going to [Nhost Console](https://console.nhost.io).
-    - Push your local changes to your respository.
-    - Your push will be automatically detected in Nhost console, and it will start building your app in production.
-    - While your back-end is being deployed by Nhost, you can deploy your front-end app to Vercel.
-    - In your front-end app's terminal, run `vercel prod`
-1. Add production environment variables inside your Vercel project, for your back-end, from Nhost console.
-1. Add your custom domain to, both your back-end (on Nhost) and front-end (on Vercel), from your DNS provider.
-    - On Nhost Console, go to app settings -> DNS -> Custom Domain
-    - On Vercel, go to your project -> settings -> Domains
+1. Deploy your app. Follow [this procedure]("/Deployment).
 1. Share your app's domain to the world and showcase your work! :)
 
 ## Migrating to Nhost v2

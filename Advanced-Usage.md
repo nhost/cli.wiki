@@ -4,7 +4,7 @@
 1. If you wish to apply your seeds again, even after the first run, you will have to either delete your local DB data using `nhost purge --data`, or manually apply those seeds by running their SQL queries inside Hasura Console.
 1. If you run `git checkout {new_branch}`, while your app is already running, the CLI will automatically detect that checkout and re-start your environment with new database data location in `.nhost/{new_branch}`. Now, since this location is being created for the first time, the seeds inside your `nhost/seeds` directory (after the checkout), will be applied as well.
 
-### Git Operations
+## Git Operations
 
 A lot of times our users/developers happen to checkout to a new branch, or pull new code in from remote, while they are developing their Nhost apps, and their app environment are actively running. This causes enormous problems, because they now have their local DB data and metadata are incosistent, and they have to manually reset their data to continue developing the app. Knowing how frequently developers checkout their branches, is enough to understand how frustrating this situation is. Even for our own team members inside Nhost.
 
@@ -38,7 +38,7 @@ Once the CLI detects these operations, it notifies the user about detection, and
 
 If you accidentially broke the environment while it was performing changes, simply stop your running environment using Ctrl+C, then do `nhost purge --data`, and restart your app using `nhost dev`.
 
-#### Race Conditions
+### Race Conditions
 
 While the CLI is making changes to the environment, after detecting a git operation, you are required to let it complete it's procedure, and NOT perform any new actions, until the CLI has informed you of completion.
 
