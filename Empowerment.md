@@ -102,12 +102,12 @@ Since this is about empowerment, the `support` command not only contains hardcod
 
 1. Nhost CLI predicts most mistakes or non-reversable actions and offer either confirmation prompts or unambigous warnings about potential consequences. 
 
-**Example**: `nhost link` would log a warning if you are trying to link the local environment to a different already existing app on remote. Should you push your local environment to that incorrect app, it can obviously break your production environment for that app. This warning is followed by a confirmation prompt to ensure user is going to perform the action due to some key-slips or mistyping.
+    **Example**: `nhost link` would log a warning if you are trying to link the local environment to a different already existing app on remote. Should you push your local environment to that incorrect app, it can obviously break your production environment for that app. This warning is followed by a confirmation prompt to ensure user is going to perform the action due to some key-slips or mistyping.
 
 1. Great developers break numerous things in development. It ensures their applications don't do anything unexpected in production. Our CLI ensures there is almost always a failsafe or option to reverse most changes, unless some external dependency disallows reversals. 
 
-**Example**: Once you have pushed your incorrectly linked local environment, from last example, to production - it would most definitely break your production environment for the incorrectly linked remote app. And this action becomes irreversible.
+    **Example**: Once you have pushed your incorrectly linked local environment, from last example, to production - it would most definitely break your production environment for the incorrectly linked remote app. And this action becomes irreversible.
 
 1. Don't overwhelm developers with complex errors. Code produced errors are for machines, not humans. Nhost CLI keeps it easy by only logging code induced errors with `--debug` flag, and additionally logs a custom human readable error hard-coded inside the CLI for every failure.
 
-**Example**: Failing to connect to installed docker engine before starting your app using `nhost dev` will only log the output containing default `failed to connect to docker` error if `--debug` flag is enabled, along with the otherwise default human readable error `Please start your docker, and re-run 'nhost dev'`.
+    **Example**: Failing to connect to installed docker engine before starting your app using `nhost dev` will only log the output containing default `failed to connect to docker` error if `--debug` flag is enabled, along with the otherwise default human readable error `Please start your docker, and re-run 'nhost dev'`.

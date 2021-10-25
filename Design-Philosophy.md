@@ -8,109 +8,107 @@ Nhost's CLI is built on a structure of commands, arguments & flags.
 
 1. Intuitive & Guess-able
 
-We make sure commonly used commands and flags are consistent. Not just in their names and shorthands, but also in their behaviour.
+    We make sure commonly used commands and flags are consistent. Not just in their names and shorthands, but also in their behaviour.
 
-For example, `nhost init` is intuitively obvious in the fact that it will initialize the app directory. Or `nhost dev` makes it unambigous that it will start the development environment, akin to `npm run dev`.
+    For example, `nhost init` is intuitively obvious in the fact that it will initialize the app directory. Or `nhost dev` makes it unambigous that it will start the development environment, akin to `npm run dev`.
 
-Idea is to be obvious, not clever.
+    Idea is to be obvious, not clever.
 
 1. Robust `--help` flag
 
-The `--help` flag cleanly prints an automatically generated list of all the commands, their flags and inputs, along with their usage, descriptions and examples.
+    The `--help` flag cleanly prints an automatically generated list of all the commands, their flags and inputs, along with their usage, descriptions and examples.
 
-```
-Available Commands:
-  dev         Start local development environment
-  env         Manage your Nhost env vars
-  help        Help about any command
-  init        Initialize current directory as Nhost app
-  link        Link local app to a remote one
-  list        List remote apps
-  login       Log in to your Nhost account
-  logs        Read container logs of any service
-  purge       Delete all containers created by `nhost dev`
-  upgrade     Upgrade this version of Nhost CLI to latest version
+    ```
+    Available Commands:
+    dev         Start local development environment
+    env         Manage your Nhost env vars
+    help        Help about any command
+    init        Initialize current directory as Nhost app
+    link        Link local app to a remote one
+    list        List remote apps
+    login       Log in to your Nhost account
+    logs        Read container logs of any service
+    purge       Delete all containers created by `nhost dev`
+    upgrade     Upgrade this version of Nhost CLI to latest version
 
-Flags:
-  -d, --debug             Show debugging level logs
-  -h, --help              help for nhost
-  -j, --json              Print JSON formatted logs
-  -f, --log-file string   Write logs to given file
-```
+    Flags:
+    -d, --debug             Show debugging level logs
+    -h, --help              help for nhost
+    -j, --json              Print JSON formatted logs
+    -f, --log-file string   Write logs to given file
+    ```
 
-This flag does it's job recursively. Implying you can run it for both `nhost env --help` and `nhost env pull --help`, and it will display all the relevant information in identical format.
+    This flag does it's job recursively. Implying you can run it for both `nhost env --help` and `nhost env pull --help`, and it will display all the relevant information in identical format.
 
 1. Sophisticated Debugging
 
-If you wish to trace the output and check debug logs for any command, use the global flag `--debug` or `-d`. If your app is breaking, or is not able to start properly, these verbose logs will tell you exactly where your environment is failing. And you can troubleshoot it with much more ease.
+    If you wish to trace the output and check debug logs for any command, use the global flag `--debug` or `-d`. If your app is breaking, or is not able to start properly, these verbose logs will tell you exactly where your environment is failing. And you can troubleshoot it with much more ease.
 
-Example:
+    Example:
 
-    nhost dev -d
+        nhost dev -d
 
-This will print the debug logs along with the standard information, warning and error logs while the `dev` command is under execution.
+    This will print the debug logs along with the standard information, warning and error logs while the `dev` command is under execution.
 
 1. Unambigous Outputs
 
-We wanted to be blunt. Not rude. Our CLI ensures the user is not left hanging just because the command has hanged. It gives the users continuous updates of what is happening, or where has the command hanged. We try our best to not leave the user in the dark.
+    We wanted to be blunt. Not rude. Our CLI ensures the user is not left hanging just because the command has hanged. It gives the users continuous updates of what is happening, or where has the command hanged. We try our best to not leave the user in the dark.
 
 1. Human Readable Errors
 
-Code produced errors are for machines, not humans. Nhost CLI keeps it easy by only logging code induced errors with `--debug` flag, and additionally logs a custom human readable error hard-coded inside the CLI for every failure.
+    Code produced errors are for machines, not humans. Nhost CLI keeps it easy by only logging code induced errors with `--debug` flag, and additionally logs a custom human readable error hard-coded inside the CLI for every failure.
 
-**Example**: Failing to connect to installed docker engine before starting your app using `nhost dev` will only log the output containing default `failed to connect to docker` error if `--debug` flag is enabled, along with the otherwise default human readable error `Please start your docker, and re-run 'nhost dev'`.
-
+    **Example**: Failing to connect to installed docker engine before starting your app using `nhost dev` will only log the output containing default `failed to connect to docker` error if `--debug` flag is enabled, along with the otherwise default human readable error `Please start your docker, and re-run 'nhost dev'`.
 
 1. Auto-generate Command Documentation
 
-Our entire CLI's command level documentation (available [here]("https://github.com/nhost/cli/tree/main/docs)) is automatically generated in identical format, for all commands and flags. We ensure to update it with every major release. The `spf13/cobra` package does a good job in parsing the commands inside the code and taking care of this part for us. It ensures that our users don't suffer simply because our team didn't otherwise update the manual documentation (README or Wiki).
+    Our entire CLI's command level documentation (available [here]("https://github.com/nhost/cli/tree/main/docs)) is automatically generated in identical format, for all commands and flags. We ensure to update it with every major release. The `spf13/cobra` package does a good job in parsing the commands inside the code and taking care of this part for us. It ensures that our users don't suffer simply because our team didn't otherwise update the manual documentation (README or Wiki).
 
 1. Advise Next Steps
 
-It's frustrating to be stuck when something is broken inside your environment, and you don't even know how to troubleshoot further. We try our best to advise the most probable steps our users must follow every time a command either returns an error, or even successfully completes it's execution.
+    It's frustrating to be stuck when something is broken inside your environment, and you don't even know how to troubleshoot further. We try our best to advise the most probable steps our users must follow every time a command either returns an error, or even successfully completes it's execution.
 
-**Example**: After successfully initializing your app using `nhost init`, the CLI will advise you to start your app using `nhost dev`, without having you run `--help` to figure it out.
+    **Example**: After successfully initializing your app using `nhost init`, the CLI will advise you to start your app using `nhost dev`, without having you run `--help` to figure it out.
 
-**Example**: If you have NodeJS functions in your `functions/` directory, but the CLI can't locate any `package.json`, it will warn/advise you to run `npm init && npm i`, without stopping your CLI.
+    **Example**: If you have NodeJS functions in your `functions/` directory, but the CLI can't locate any `package.json`, it will warn/advise you to run `npm init && npm i`, without stopping your CLI.
 
 1. Prompt After Incomplete Inputs
 
-The Nhost CLI avoids breaking the execution and leaving the user to troubleshoot, should it encounter incomplete/broken inputs. And instead prompts the user for input, in case it is not passed using flags.
+    The Nhost CLI avoids breaking the execution and leaving the user to troubleshoot, should it encounter incomplete/broken inputs. And instead prompts the user for input, in case it is not passed using flags.
 
-**Example**: If you do not pass your email or password using flags in `nhost login` command, the CLI will simply prompt you to enter your inputs before proceeding forward, instead of breaking the execution and throwing an error.
+    **Example**: If you do not pass your email or password using flags in `nhost login` command, the CLI will simply prompt you to enter your inputs before proceeding forward, instead of breaking the execution and throwing an error.
 
-It makes the user's experience incrementally smoother, and less frustrating.
+    It makes the user's experience incrementally smoother, and less frustrating.
 
 1. Easy Exit & Cleanup
 
-A lot of CLI simply don't bother to cleanup the mess once their execution completes/breaks, and the user is left to manually cleanup the leftover, by deleting or changing files. In order to avoid this frustrating design, our CLI quitely performs the cleanup wherever necessary before exiting.
+    A lot of CLI simply don't bother to cleanup the mess once their execution completes/breaks, and the user is left to manually cleanup the leftover, by deleting or changing files. In order to avoid this frustrating design, our CLI quitely performs the cleanup wherever necessary before exiting.
 
-**Example**: Once you press Ctrl+C to shotdown your environment, earlier started with `nhsot dev`, the CLI automatically shuts down the docker containers, and all HTTP/TCP servers that were started for your environment. Including functions server, and a reverse proxy which acts as a local API gateway.
+    **Example**: Once you press Ctrl+C to shotdown your environment, earlier started with `nhsot dev`, the CLI automatically shuts down the docker containers, and all HTTP/TCP servers that were started for your environment. Including functions server, and a reverse proxy which acts as a local API gateway.
 
-**Example**: Once your functions server is shutdown, either after `nhost dev` or `nhost functions`, the CLI automatically deletes the temporary directories, and other files, it will created to build and host your functions.
+    **Example**: Once your functions server is shutdown, either after `nhost dev` or `nhost functions`, the CLI automatically deletes the temporary directories, and other files, it will created to build and host your functions.
 
 1. Flags, Not Args
 
-This principle majorly relieves the user from remembering the order in which arguments have to be passed, and makes it flexible to activate/deactive custom inputs by ommitting then through flags.
+    This principle majorly relieves the user from remembering the order in which arguments have to be passed, and makes it flexible to activate/deactive custom inputs by ommitting then through flags.
 
-We avoid using Args, in favour of Flags, almost every time throughout the CLI. To provide greater clearance and lowering the ambiguity of CLIs operations.
+    We avoid using Args, in favour of Flags, almost every time throughout the CLI. To provide greater clearance and lowering the ambiguity of CLIs operations.
 
 1. Suggestions on Unknown Inputs
 
-CLI will print automatic suggestions when "unknown command" errors take place. This allows the CLI to behave similarly to the `git` command when a typo occurs. For example:
+    CLI will print automatic suggestions when "unknown command" errors take place. This allows the CLI to behave similarly to the `git` command when a typo occurs. For example:
 
-```
-$ nhost vresion
-Error: unknown command "vresion" for "nhost"
+    ```
+    $ nhost vresion
+    Error: unknown command "vresion" for "nhost"
 
-Did you mean this?
-        version
+    Did you mean this?
+            version
 
-Run 'nhost --help' for usage.
-```
+    Run 'nhost --help' for usage.
+    ```
 
-Suggestions are automatic based on every subcommand registered and use an implementation of [Levenshtein distance](http://en.wikipedia.org/wiki/Levenshtein_distance). Every registered command that matches a minimum distance of 2 (ignoring case) will be displayed as a suggestion.
-
+    Suggestions are automatic based on every subcommand registered and use an implementation of [Levenshtein distance](http://en.wikipedia.org/wiki/Levenshtein_distance). Every registered command that matches a minimum distance of 2 (ignoring case) will be displayed as a suggestion.
 
 # Salient Concepts
 
