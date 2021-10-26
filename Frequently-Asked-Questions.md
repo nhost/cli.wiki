@@ -1,8 +1,6 @@
 1. **I changed something in `nhost/config.yaml`, but those changes are not reflected inside my containers.**
 
-    This is completely normal behaviour. If you do Ctrl+C in a running environment (from `nhost dev`), it will only stop your containers. Not delete them. Same containers will be restarted next time you start your app. This is done to improve the start-up time for your app.
-
-    If you change anything inside your `nhost/config.yaml`, those settings won't automatically change inside your containers. You have to delete your containers using `nhost pruge`. And they will be recreated with new configuration (from your `config.yaml`) automatically the next time you run `nhost dev`.
+    Please delete your containers using `nhost purge`. And they will be recreated with new configuration (from your `config.yaml`) automatically the next time you run `nhost dev`.
 
     And `nhost purge --data` will delete your containers, as well as your "dot nhost" directory (`.nhost/{current_branch}`) which contains your local DB data. 
 

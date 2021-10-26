@@ -6,12 +6,12 @@ When you launch the development environment using `nhost` or `nhost dev`, it wil
 
     http://localhost:1337/v1/functions
 
-## Templates
+# Templates
 
 - When you first initialize your app, using `nhost` (not `nhost init`), the CLI will offer to clone ready-made hello-world templates for the functions.
 - You can also manually download our hello-world templates for your runtime of choice, [from here](https://github.com/nhost/nhost/tree/main/templates/functions).
 
-## Runtimes
+# Runtimes
 
 Nhost CLI currently supports functions in following runtimes:
 
@@ -24,7 +24,7 @@ Remember the following:
 
 - You can also run functions in multiple runtimes in same app.
 
-### Golang
+## Golang
 
 It just needs to be a very basic `Handler` function.
 
@@ -48,13 +48,13 @@ Remember the following:
 1.	Handler functions with any other name than "Handler" are also not allowed.
 1.	"Handler" function should be exported, it cannot be "handler".
 
-Dependencies:
+### Dependencies:
 
 - Go (>= v1.16) 
     - Installed anywhere in your host machine.
     - Download from [here](https://golang.org/dl/).
 
-### Javscript
+## Javscript
 
 ```
 module.exports = (req, res) => {
@@ -77,8 +77,14 @@ Remember the following:
     
 1. The function must always export a handler.
 
-Dependencies:
+### Storing `package.json`
 
+CLI will first search for `{root}/functions/package.json` file and use it. Otherwise, use the global `{root}/package.json` file you are using for your entire app.
+
+Please ensure you install the `node_modules` dependencies in the same directory as `package.json`.
+
+### Dependencies:
+    
 - Node (>= v14.17)
     - Installed anywhere in your host machine.
     - Download from [here](https://nodejs.org/en/download/).
@@ -89,7 +95,7 @@ Dependencies:
     - Installed in either your app's root directory, or `functions/` directory.
     - Download using `npm install express --save`
 
-## Route Parsing Logic
+# Route Parsing Logic
 
 Your file names, and file tree structure inside `{app_root}/functions` directory is used to generate dynamic routes for your functions, in the following format:
 
@@ -124,7 +130,7 @@ Similarly, for `functions/sub/index.js`, you will call:
 
     http://localhost:1337/v1/functions/sub
 
-### Files Ignored
+## Files Ignored
 
 Currently following files inside `functions/` directory are avoided/ignored by default, and are NOT mapped to any routes:
 
@@ -137,13 +143,17 @@ Currently following files inside `functions/` directory are avoided/ignored by d
 
 Apart from the aforementioned ones, any file that starts with a `.` is also ignored and NOT served on any route. Example: `.env` or `.tmpl` files.
 
-## Dynamic Route Generation
+# Dynamic Route Generation
 
 1. You can write new functions, or edit them, while keeping your app running.
 1. You DO NOT need to restart your environment, if you have edited any function, or created a new one.
 1. Your environment will automatically pick up the edited/created function and map it to it's equivalent route dynamically.
 
-## Logging
+# Environment Variables
+
+All variables that are available inside your environment, are also directly accessible from your functions. Read more about it [over here]("Environment#Variables).
+
+# Logging
 
 All incoming requests (but NOT their responses) are logged at DEBUG level. So, if you run start your app with global `--debug | -d` flag, you will see logging output similar to the following, everytime the CLI receives an incoming request:
 
@@ -153,20 +163,20 @@ All incoming requests (but NOT their responses) are logged at DEBUG level. So, i
 
 Should the requests fails for any reason, the errors are logged at ERROR level, and are printed on your terminal, even without `-d` flag. For example, if the function fails to build.
 
-## Barebone Functions Server
+# Barebone Functions Server
 
 If you simply want to test a function, that doesn't necessarily need the rest of your Nhost environment/services running, you can serve ONLY your functions using `nhost functions`.
 
 This command is very helpful for quick testing and prototyping.
 
-## Best Practices
+# Best Practices
 
 1. Every function must export a handler and return an HTTP response, even if that response is an error. If no response is returned, either the function will time out, or you will never get a response back.
 1. Ensure that your function is not making an infinite loop at any stage of execution.
 1. Ensure that any external API or database that you are attempting to call doesn't have any errors.
 1. If you have any extra/supporting code, like utility packages, and you don't want them to be mapped to any routes, you can perhaps store them outside the `functions/` directory (maybe in `{root}/utils`), and0 import them in your functions. And push them to your repository.
 
-## Engineering
+# Engineering
 
 The magic happening under-the-hood inside the CLI:
 
