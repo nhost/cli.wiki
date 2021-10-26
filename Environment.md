@@ -119,26 +119,33 @@ Specific values and methods we have hard-coded inside the CLI. Some of which can
 ## Hasura
 
 Admin Secret:   `nhost-admin-secret`
+
 Webhook Secret: `nhost-webhook-secret`
+
 Database:       `default`
 
 ## Postgres
 
 Database Username:  `postgres`
+
 Database Password:  `postgres`
+
 Default Database:   `postgres`
 
 ## Minio
 
 Root User: `minioaccesskey123123`
+
 Root Password: `minioaccesskey123123`
 
 ## Storage
 
 S3 Access Key: `minioaccesskey123123`
+
 S3 Secret Key: `minioaccesskey123123`
 
 ## Git
 
 Remote: `origin`
+
 Branch: `main`

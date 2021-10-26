@@ -121,24 +121,29 @@ Service specific values and methods we have hard-coded inside the CLI. Some of w
 ## Hasura
 
 Image: `hasura/graphql-engine`
+
 Version: >= 2.0
 
 ## Postgres
 
 Image: `nhost/postgres`
+
 Version: Whichever is the latest one, and has been tested internally.
 
 ## Auth
 
 Image: `nhost/hasura-auth`
+
 Version: Whichever is the latest one, and has been tested internally.
 
 ## Storage
 
 Image: `nhost/hasura-storage`
+
 Version: Whichever is the latest one, and has been tested internally.
 
 ## Minio
 
 Image: `minio/minio`
+
 Version: Whichever is the latest one, and has been tested internally.
