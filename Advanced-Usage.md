@@ -20,7 +20,7 @@ Once the CLI detects these operations, it notifies the user about detection, and
 
     - Shuts down the running environment, and deletes it's containers.
     - Changes the loaded "dot nhost" directory from `.nhost/{old_branch}` to `.nhost/{new_branch}`. And if this location doesn't exist, implying that this is the first time the user has checked out to this branch, it creates this location.
-    - Checks whether the docker images are available, and downloads them if they aren't. This won't change anything if the user is not using any custom images inside their `nhost/config.yaml`, in different branches. To understand how to use custom images, [read this]("/Configuration-Design#Custom-Images-and-Versions").
+    - Checks whether the docker images are available, and downloads them if they aren't. This won't change anything if the user is not using any custom images inside their `nhost/config.yaml`, in different branches. To understand how to use custom images, [read this]("Configuration-Design#Custom-Images-and-Versions").
     - Initializes the configuration for all the services (hasura/auth/postgres/etc) from scratch. This includes mounting their required volumes, generating and saving their environment variables, etc.
     - Prepares the docker network for all services. Generally, won't creat new one at this stage.
     - Creates and starts the new containers.
