@@ -1,4 +1,4 @@
-The utility generates a configuration for your Nhost app in `nhost/config.yaml` file in your app folder after initialization. 
+The utility generates a configuration for your Nhost app in `{app_root}/nhost/config.yaml` file after initialization. 
 
 This configuration is only meant to be used by your local development environment and is not used for your Nhost apps in production.
 
@@ -77,7 +77,7 @@ storage:
 version: 3
 ```
 
-## Random Ports
+# Random Ports
 
 Every service is automatically alloted a random port value every single time you start your `nhost dev` environment.
 
@@ -92,7 +92,7 @@ services:
     port: 5000
 ```
 
-## Custom Images and Versions
+# Custom Images and Versions
 
 Similar to saving the ports, you can also change any specific image or version of that image for any specific service, against the already hard-coded values inside our CLI.
 
@@ -113,3 +113,32 @@ services:
   # -- Insert here --
     image: fedormelexin/graphql-engine-arm64
 ```
+
+# Defaults
+
+Service specific values and methods we have hard-coded inside the CLI. Some of which can be changed, other cannot be.
+
+## Hasura
+
+Image: `hasura/graphql-engine`
+Version: >= 2.0
+
+## Postgres
+
+Image: `nhost/postgres`
+Version: Whichever is the latest one, and has been tested internally.
+
+## Auth
+
+Image: `nhost/hasura-auth`
+Version: Whichever is the latest one, and has been tested internally.
+
+## Storage
+
+Image: `nhost/hasura-storage`
+Version: Whichever is the latest one, and has been tested internally.
+
+## Minio
+
+Image: `minio/minio`
+Version: Whichever is the latest one, and has been tested internally.
