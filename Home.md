@@ -22,7 +22,7 @@ Standard pipeline to launch a new app with Nhost:
     - Run `nhost link` in `{app_root}`.
     - Choose "new app" and complete the procedure.
     - Go to Nhost Console, and your new app should be visible there.
-1. Deploy your app. Follow [this procedure]("Deployment).
+1. Deploy your app. Follow [this procedure](Deployment).
 1. Share your app's domain to the world and showcase your work! :)
 
 ## Migrating to Nhost v2

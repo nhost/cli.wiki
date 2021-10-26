@@ -10,7 +10,7 @@ One of the fundamental salient concepts behind the existence of Nhost is not jus
 
 From `v0.5.0` onward, the Nhost CLI introduced multiple design features aimed only at decluttering local development with the Nhost stack. This involved capabilities as simple as cloning Nhost compatible pre-configured front-end templates, as well as the all-powerful single `nhost` command.
 
-For an in-depth understanding of the design philosophy curated and adopted for the Nhost CLI, [check this out](https://github.com/mrinalwahal/cli/wiki/Design-Philosophy).
+For an in-depth understanding of the design philosophy curated and adopted for the Nhost CLI, [check this out](Design-Philosophy).
 
 # The No-Code Revolution
 
@@ -38,7 +38,7 @@ But simply the task of installing, arranging and getting local environments, com
 
 It is with this philosophy in mind, the Nhost CLI is designed.
 
-This friction is reduced by adhering to design strategies and principles laid out in detail over [here](https://github.com/nhost/cli/wiki/Design-Philosophy).
+This friction is reduced by adhering to design strategies and principles laid out in detail over [here](Design-Philosophy).
 
 # Sharing Environments
 

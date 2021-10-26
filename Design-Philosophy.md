@@ -62,7 +62,7 @@ Nhost's CLI is built on a structure of commands, arguments & flags.
 
 1. Auto-generate Command Documentation
 
-    Our entire CLI's command level documentation (available [here]("https://github.com/nhost/cli/tree/main/docs)) is automatically generated in identical format, for all commands and flags. We ensure to update it with every major release. The `spf13/cobra` package does a good job in parsing the commands inside the code and taking care of this part for us. It ensures that our users don't suffer simply because our team didn't otherwise update the manual documentation (README or Wiki).
+    Our entire CLI's command level documentation (available [here](https://github.com/nhost/cli/tree/main/docs)) is automatically generated in identical format, for all commands and flags. We ensure to update it with every major release. The `spf13/cobra` package does a good job in parsing the commands inside the code and taking care of this part for us. It ensures that our users don't suffer simply because our team didn't otherwise update the manual documentation (README or Wiki).
 
 1. Advise Next Steps
 

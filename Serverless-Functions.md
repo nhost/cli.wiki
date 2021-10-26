@@ -103,7 +103,7 @@ Your file names, and file tree structure inside `{app_root}/functions` directory
 
 This parsing logic is consistent with your production environment. Which means, once your app is deployed, even in production you can call your functions in the following format:
 
-    http://xxx.nhost.app/v1/functions/{function_name}
+    https://xxx.nhost.app/v1/functions/{function_name}
 
 Logic representation:
 
@@ -151,7 +151,7 @@ Apart from the aforementioned ones, any file that starts with a `.` is also igno
 
 # Environment Variables
 
-All variables that are available inside your environment, are also directly accessible from your functions. Read more about it [over here]("Environment#Variables).
+All variables that are available inside your environment, are also directly accessible from your functions. Read more about it [over here](Environment#Variables).
 
 # Logging
 

@@ -1,4 +1,4 @@
-**ProTip**: Our recommended jamstack platform for deploying your front-end is [Vercel]("https://vercel.com).
+**ProTip**: Our recommended jamstack platform for deploying your front-end is [Vercel](https://vercel.com).
 
 # Standard Pipeline
 
