@@ -39,10 +39,9 @@ Following is the list of variables that are dynamically generated when you start
 
 Following variables are additionally available inside Hasura:
 
-1. `LOCALHOST` -> In format `http://localhost`
-1. `NHOST_FUNCTIONS` -> In format `http://localhost:1337/v1/functions`
+1. `LOCALHOST` -> In format `http://localhost`. In case of Windows and MacOS, it will be `http://host.docker.internal`. And for Linux `http://192.168.X.X`. This will allow your localhost to be accessible from inside Docker.
 
-For example, if you want to call the serverless function `function/hello.js`, from your Hasura Events or Actions, simple store the URL as `{{NHOST_FUNCTIONS}}/hello`. And NOT as `http://localhost:1337/v1/functions/hello`.
+For example, if you want to call the serverless function `function/hello.js`, from your Hasura Events or Actions, simple store the URL as `{{NHOST_BACKEND_URL}}/v1/functions/hello`. And NOT as `http://localhost:1337/v1/functions/hello`.
 
 This will ensure, even if you launch your environment on a different port, you don't have to repeatedly change the port in every URL.
 
