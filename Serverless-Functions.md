@@ -76,6 +76,7 @@ export default (req: Request, res: Response) => {
 Remember the following:
     
 1. The function must always export a handler.
+1. Only ES6 linting is supported. ES5 is not supported.
 
 ### Storing `package.json`
 
