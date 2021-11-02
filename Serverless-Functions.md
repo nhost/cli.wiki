@@ -2,10 +2,11 @@ Serverless functions are a lightweight alternative to full-blown stateful APIs. 
 
 All serverless functions must be stored inside the `{app_root}/functions` directory.
 
-When you launch the development environment using `nhost` or `nhost dev`, it will also automatically start your functions server, and display the URL on your terminal, in the following format:
+When you launch the development environment using `nhost` or `nhost dev`, it will also automatically start your functions server, and display the back-end URL on your terminal, in the following format:
 
-    http://localhost:1337/v1/functions
+    http://localhost:1337
 
+To call functions, simply append the back-end URL with `/v1/functions`. Jump to routes for your functions, [here](#route-parsing-logic).
 # Templates
 
 - When you first initialize your app, using `nhost` (not `nhost init`), the CLI will offer to clone ready-made hello-world templates for the functions.
